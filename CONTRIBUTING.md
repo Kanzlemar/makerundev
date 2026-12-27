@@ -29,7 +29,7 @@ uv sync --locked
 make check
 ```
 
-`make check` runs ruff, mypy (strict) and the Python suite. For the React app, [set up Node and pnpm](docs/frontend.md) and run `make sync-web` and `make build-web`.
+`make check` runs ruff, mypy (strict) and the Python suite. [What each test file guards](docs/tests.md) shows where a new case belongs. For the React app, [set up Node and pnpm](docs/frontend.md) and run `make sync-web` and `make build-web`.
 
 For a UI change, use generated runs to keep your own routes private. After building the web app, choose an empty directory and use the same path for both commands.
 
