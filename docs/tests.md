@@ -72,7 +72,7 @@ In `apps/web/e2e`, each page's path against a real server ([how the harness work
 
 - `activity-detail.spec.ts` - an activity's route, charts on a shared cursor, the chosen axis and a zoomed range kept across a reload, and excluding the run from VDOT
 - `activity-list.spec.ts` - importing files with a result for each, the list and its preview, one pane or two, long names kept inside the list, the selected activity and display preferences restored on reload, and that the preview loads neither the map nor the chart library
-- `activity-search.spec.ts` - a search, sort and page kept together in the URL
+- `activity-search.spec.ts` - a search, sort and page kept together in the URL, and a new page of the list opening at its top
 - `dashboard.spec.ts` - the week, day and activity return path, and saved widgets, metrics, widths and order by drag and keyboard
 - `garmin-settings.spec.ts` - only the chosen Garmin readings reach the settings that are saved
 - `garmin.spec.ts` - a saved key, a sync followed in the athlete's timezone, the synced activity's pause marks, sparse temperature, shared chart cursor and workout plan, removing the key, and Studio after a sync, on `garmin_e2e_server.py`
@@ -80,7 +80,7 @@ In `apps/web/e2e`, each page's path against a real server ([how the harness work
 - `landing.spec.ts` - the project website's sample run and metric search
 - `map.spec.ts` - a custom raster source drawing the route from that host, a local tile file drawing it with the bundled style and font and every request on the instance's own origin (`pmtiles_e2e_server.py`), and no request to another origin with no source saved
 - `public-demo.spec.ts` - the read-only demo's sample workout, and its blocked uploads and connections
-- `settings.spec.ts` - field errors from the API, and saved values recomputing TRIMP
+- `settings.spec.ts` - field errors from the API with focus on the first refused field, the result shown beside Save, and saved values recomputing TRIMP
 - `strava.spec.ts` - connecting, syncing and disconnecting Strava, on `strava_e2e_server.py`
 - `training-load.spec.ts` - current performance, the range in the URL and the weeks
 - `trends.spec.ts` - the figure and filters kept on the way to a run and back, and stepping through readings on a phone
