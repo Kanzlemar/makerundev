@@ -44,7 +44,7 @@ function NotFound() {
       <PageHeading>Page not found</PageHeading>
       <p className="text-muted-foreground">
         There is nothing at this address.{" "}
-        <Link to="/activities" className="text-foreground underline">
+        <Link to="/activities" activeOptions={{ exact: true }} className="text-foreground underline">
           Go to your activities
         </Link>
         .

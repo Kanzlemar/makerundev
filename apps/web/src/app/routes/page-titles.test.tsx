@@ -1,5 +1,5 @@
 import { createMemoryHistory, RouterProvider } from "@tanstack/react-router";
-import { cleanup, render, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { http, HttpResponse } from "msw";
 import { expect, it } from "vitest";
 
@@ -35,3 +35,12 @@ it("names every page in the browser title, and gives the name back on leaving", 
 
   expect(titles.size).toBe(paths.length + 1);
 }, 30_000);
+
+it("offers the activity list as a way out of an unknown address, not as the current page", async () => {
+  render(
+    <AppProvider>
+      <RouterProvider router={routerAt("/activities/abc")} />
+    </AppProvider>,
+  );
+  expect(await screen.findByRole("link", { name: "Go to your activities" })).not.toHaveAttribute("aria-current");
+});
