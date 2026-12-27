@@ -44,3 +44,4 @@ def create_app(
     store.catch_up()
 
     app = FastAPI(title="makerundev", version="pre-1.0", docs_url=None, redoc_url=None)
+    pages = APIRouter(include_in_schema=False)
