@@ -14,6 +14,10 @@ A change to a metric definition is always listed, with how results shift for exi
 - [Try the read-only demo](https://demo.makerun.dev/) from the project page or README. Explore 200 simulated activities without an account or a watch file. For a local copy, run `make public-demo` after building the web app or build the Dockerfile’s `demo` target. Each start generates fresh temporary data separate from your training log.
 - Search metric definitions on [makerun.dev](https://makerun.dev/guides.html) and download a synthetic interval session. Three guides use it to compare kilometre splits with best efforts, analyse watch data in Python and calculate training load.
 
+### Changed
+
+- Activity charts draw a steady reading as steady. Heart rate, elevation, cadence, power, running dynamics, respiration rate, temperature and the Stryd readings now keep a minimum range on the value axis, as pace and speed already did. A cadence that moves between 174 and 176 steps/min no longer fills the plot.
+
 ### Fixed
 
 - When you clear an activity search with no matches, the list shows loading rows until your activities arrive. Import and account setup links no longer flash during that wait.
