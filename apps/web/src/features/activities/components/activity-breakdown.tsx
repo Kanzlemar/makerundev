@@ -31,9 +31,9 @@ export function ActivityBreakdown({ activity }: { activity: ActivityDetail }) {
         <Section title="Time in zones" wide>
           <p className="max-w-[65ch] text-muted-foreground">
             Set your max and resting heart rate in{" "}
-            <a href="/settings" className="text-foreground underline">
+            <Link to="/settings" className="text-foreground underline">
               Settings
-            </a>{" "}
+            </Link>{" "}
             to see time in zones and TRIMP.
           </p>
         </Section>

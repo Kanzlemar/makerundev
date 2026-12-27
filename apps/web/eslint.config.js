@@ -39,6 +39,13 @@ export default tseslint.config(
         "error",
         { patterns: [{ group: ["../*"], message: "Import with the @/ alias instead of a parent path." }] },
       ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "JSXOpeningElement[name.name='a'] > JSXAttribute[name.name='href'][value.value=/^\\u002F/]",
+          message: "Links between pages are router links: use Link, which keeps the app loaded.",
+        },
+      ],
       "import-x/no-cycle": "error",
       "import-x/no-restricted-paths": [
         "error",

@@ -1,4 +1,5 @@
 import { keepPreviousData, type UseQueryResult } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { DayRangeNav } from "@/components/day-range-nav";
@@ -73,9 +74,9 @@ function LoadSection({
     return (
       <p className="border-y border-border py-6">
         Set your max and resting heart rate in{" "}
-        <a href="/settings" className="underline">
+        <Link to="/settings" className="underline">
           Settings
-        </a>{" "}
+        </Link>{" "}
         to see training load.
       </p>
     );
@@ -84,9 +85,9 @@ function LoadSection({
     return (
       <p className="border-y border-border py-6">
         No activities yet.{" "}
-        <a href="/activities" className="underline">
+        <Link to="/activities" className="underline">
           Import some
-        </a>{" "}
+        </Link>{" "}
         to see training load.
       </p>
     );
