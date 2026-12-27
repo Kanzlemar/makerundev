@@ -199,7 +199,7 @@ function ListBody({
       {table ? (
         <ActivityTable activities={items} timeZone={timeZone.data} sort={search.sort ?? DEFAULT_SORT} />
       ) : (
-        <nav aria-label="Activity list" className="isolate grid">
+        <nav aria-label="Activity list" className="isolate grid grid-cols-1">
           {items.map((item) => (
             <Link
               key={item.id}

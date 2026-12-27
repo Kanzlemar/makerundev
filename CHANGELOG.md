@@ -17,6 +17,7 @@ A change to a metric definition is always listed, with how results shift for exi
 ### Fixed
 
 - When you clear an activity search with no matches, the list shows loading rows until your activities arrive. Import and account setup links no longer flash during that wait.
+- The activity list stays inside its pane. A long file name, or a window between 900 and 1,250 px wide, used to make the list scroll sideways and push the distances out of view.
 
 ## [0.11.0] - 2026-12-26
 
