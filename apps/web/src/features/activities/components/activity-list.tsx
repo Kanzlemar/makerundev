@@ -19,6 +19,7 @@ import {
   withoutFilters,
 } from "@/features/activities/utils/list-search";
 import { useMotion } from "@/hooks/use-motion";
+import { usePageTitle } from "@/hooks/use-page-title";
 import { useMedia, usePreferences } from "@/hooks/use-preferences";
 import { useTimeZone } from "@/hooks/use-time-zone";
 import { useListActivities } from "@/lib/api/endpoints/activities/activities.gen";
@@ -26,6 +27,7 @@ import type { ActivityPage } from "@/lib/api/model/activity-page.gen";
 import { activityCount, distance, duration, localDay, localTime, sport } from "@/lib/format";
 
 export function ActivityList({ search }: { search: ListSearch }) {
+  usePageTitle("Activities");
   const timeZone = useTimeZone();
   const rail = useRef<HTMLElement>(null);
   useEffect(() => {
