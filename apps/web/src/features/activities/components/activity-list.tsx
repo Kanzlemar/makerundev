@@ -113,7 +113,7 @@ export function ActivityList({ search }: { search: ListSearch }) {
           }
         >
           <aside
-            data-scroll-restoration-id="activity-log"
+            data-scroll-restoration-id={`activity-log-${search.page ?? 1}`}
             ref={rail}
             hidden={Boolean(hideList)}
             className={

@@ -26,6 +26,7 @@ A change to a metric definition is always listed, with how results shift for exi
 - Every page names itself in the browser tab, history and bookmarks, such as "Training load - makerundev". Only an activity's page did before, so a screen reader announced the same title on every other page.
 - Links to Settings and Activities on Training load, an activity's page and the page for an unknown address open at once instead of reloading the app.
 - The drop-downs in Settings are as tall as the fields beside them, and the link on the Garmin page lines up with the edge of the page.
+- Changing page in the activity list beside the preview starts at the top of the new page. It used to open partway down, and screen readers announced Previous as the current page.
 
 ## [0.11.0] - 2026-12-26
 
