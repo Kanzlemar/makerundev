@@ -36,7 +36,7 @@ const COEFFICIENTS: Record<TrimpCoefficients, string> = {
   [TrimpCoefficients.male]: "Male",
   [TrimpCoefficients.female]: "Female",
 };
-const SELECT = "h-8 justify-self-start border border-input bg-background px-2 text-[15px]";
+const SELECT = "justify-self-start text-[15px]";
 
 function savedNotice({ trimp_recomputed, trimp_unreadable }: SettingsSaved): string {
   let notice = "Settings saved.";
