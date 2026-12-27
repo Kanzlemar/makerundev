@@ -67,7 +67,11 @@ export function SettingsForm({ view }: { view: SettingsView }) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const form = useRef<HTMLFormElement>(null);
   useEffect(() => {
-    if (Object.keys(errors).length > 0) form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    if (Object.keys(errors).length === 0) return;
+    const refused = form.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+    const section = refused?.closest("details");
+    if (section) section.open = true;
+    refused?.focus();
   }, [errors]);
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
