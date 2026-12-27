@@ -50,7 +50,7 @@ Open [the local app](http://127.0.0.1:8000). If setup fails, open a draft pull r
 | `apps/server/src/makerundev_server/facts.py`, `charts.py` | What is stored for each activity, and the series the charts draw |
 | `apps/server/src/makerundev_server/api.py`, `*_api.py` | The `/api` routes |
 | `apps/web/src/features/` | One folder per part of the app. `src/app/routes/` joins them into pages. |
-| `glossary/` | What every metric means. The app and the website read it from here. |
+| `glossary/` | What every metric means. The app reads it from here. The website reads a copy, `apps/landing/terms.js`: run `node scripts/guide-terms.mjs` after an edit. |
 | `apps/landing/` | [makerun.dev](https://makerun.dev/), plain HTML |
 
 A recording goes from a parser to the record stream, then to stored facts and chart series, then through `/api` to the generated client in `apps/web/src/lib/api` and the component that shows it.
