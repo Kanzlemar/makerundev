@@ -40,6 +40,21 @@ MAKERUNDEV_DATA_DIR=./data/demo-review make serve
 
 Open [the local app](http://127.0.0.1:8000). If setup fails, open a draft pull request with the command and the relevant error, leaving out keys, paths to personal files and activity data. A maintainer can help reproduce it.
 
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `packages/makerundev/src/makerundev/io/` | One parser per format. Each fills the columns of `STREAM_SCHEMA` in `model.py`. |
+| `packages/makerundev/src/makerundev/metrics.py`, `analysis.py` | Metrics, computed from that stream only |
+| `packages/makerundev/src/makerundev/cli.py` | The `makerundev` command |
+| `apps/server/src/makerundev_server/facts.py`, `charts.py` | What is stored for each activity, and the series the charts draw |
+| `apps/server/src/makerundev_server/api.py`, `*_api.py` | The `/api` routes |
+| `apps/web/src/features/` | One folder per part of the app. `src/app/routes/` joins them into pages. |
+| `glossary/` | What every metric means. The app and the website read it from here. |
+| `apps/landing/` | [makerun.dev](https://makerun.dev/), plain HTML |
+
+A recording goes from a parser to the record stream, then to stored facts and chart series, then through `/api` to the generated client in `apps/web/src/lib/api` and the component that shows it.
+
 ## Reporting a parsing bug
 
 Start with the device, firmware, export path, what went wrong and what you expected. Those details can be enough to reproduce the problem with a generated recording.
