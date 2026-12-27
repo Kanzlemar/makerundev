@@ -10,13 +10,12 @@ import { LoadCharts } from "@/features/training-load/components/load-charts";
 import { LoadWeeks } from "@/features/training-load/components/load-weeks";
 import { PerformanceSummary } from "@/features/training-load/components/performance-summary";
 import { Figure, Figures, SectionHeading } from "@/features/training-load/components/figures";
-import { activityCount } from "@/features/training-load/utils/count";
 import { shownForm } from "@/features/training-load/utils/form";
 import { apiDays, type LoadRange } from "@/lib/day-ranges";
 import { useGetTrainingLoad } from "@/lib/api/endpoints/training-load/training-load.gen";
 import type { Load } from "@/lib/api/model/load.gen";
 import type { TrainingLoad as TrainingLoadData } from "@/lib/api/model/training-load.gen";
-import { trainingLoad } from "@/lib/format";
+import { activityCount, trainingLoad } from "@/lib/format";
 
 export function TrainingLoad({ range }: { range: LoadRange }) {
   const query = useGetTrainingLoad({ days: apiDays(range) }, { query: { placeholderData: keepPreviousData } });
