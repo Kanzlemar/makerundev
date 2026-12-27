@@ -54,6 +54,7 @@ export const CHARTS: {
   format: (value: number) => string;
   ticks: (low: number, high: number, most: number) => Tick[];
   minSpan: number;
+  most?: number;
   reversed?: boolean;
   smoothing?: Term;
 }[] = [
@@ -122,5 +123,5 @@ export const CHARTS: {
     oscillationTicks,
   ),
   measured("stryd_temperature_c", "Temperature", "temperature", temperature, 5),
-  measured("stryd_humidity_percent", "Humidity", "humidity", humidity, 10),
+  { ...measured("stryd_humidity_percent", "Humidity", "humidity", humidity, 10), most: 100 },
 ];

@@ -23,9 +23,9 @@ export function axisTicks(series: SeriesRow[], key: Coordinate, plotWidth: numbe
   return valueTicks(first / 1000, last / 1000, most).map((tick) => ({ ...tick, value: tick.value * 1000 }));
 }
 
-export function domain({ low, high }: Bounds, minSpan: number): [number, number] {
+export function domain({ low, high }: Bounds, minSpan: number, most = Infinity): [number, number] {
   if (high - low >= minSpan) return [low, high];
-  const centred = (low + high - minSpan) / 2;
+  const centred = Math.min((low + high) / 2, Math.max(most, high) - minSpan / 2) - minSpan / 2;
   const bottom = low < 0 ? centred : Math.max(0, centred);
   return [bottom, bottom + minSpan];
 }

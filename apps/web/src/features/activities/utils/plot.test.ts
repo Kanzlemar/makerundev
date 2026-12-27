@@ -6,7 +6,7 @@ import { domain } from "@/features/activities/utils/plot";
 function plotted(metric: Metric, low: number, high: number) {
   const chart = CHARTS.find((item) => item.metric === metric);
   if (!chart) throw new Error(`no chart for ${metric}`);
-  return domain({ low, high }, chart.minSpan);
+  return domain({ low, high }, chart.minSpan, chart.most);
 }
 
 describe("a chart's value axis", () => {
@@ -23,6 +23,11 @@ describe("a chart's value axis", () => {
   it("starts at zero instead of widening a reading below it", () => {
     expect(plotted("stryd_air_power_w", 1, 4)).toEqual([0, 20]);
     expect(plotted("altitude_m", 2, 6)).toEqual([0, 20]);
+  });
+
+  it("ends at the most a reading can be instead of widening past it", () => {
+    expect(plotted("stryd_humidity_percent", 96, 100)).toEqual([90, 100]);
+    expect(plotted("stryd_humidity_percent", 40, 42)).toEqual([36, 46]);
   });
 
   it("keeps a range that dips below zero centred", () => {
