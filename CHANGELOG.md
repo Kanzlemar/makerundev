@@ -17,6 +17,7 @@ A change to a metric definition is always listed, with how results shift for exi
 ### Changed
 
 - Activity charts draw a steady reading as steady. Heart rate, elevation, cadence, power, running dynamics, respiration rate, temperature and the Stryd readings now keep a minimum range on the value axis, as pace and speed already did. A cadence that moves between 174 and 176 steps/min no longer fills the plot.
+- Time in zones, the split bars beside the activity list and the distance bars under Recent runs match the bars in the activity table: one height, one shape and your accent colour.
 
 ### Fixed
 
