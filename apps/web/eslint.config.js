@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+
 import js from "@eslint/js";
 import checkFile from "eslint-plugin-check-file";
 import importX from "eslint-plugin-import-x";
@@ -6,7 +8,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-const FEATURES = ["activities", "training-load", "settings", "strava", "garmin", "map", "studio"];
+const FEATURES = readdirSync(new URL("src/features", import.meta.url));
 const SHARED = ["./src/components", "./src/hooks", "./src/lib", "./src/testing", "./src/types", "./src/utils"];
 
 export default tseslint.config(
