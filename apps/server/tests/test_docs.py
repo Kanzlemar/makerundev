@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-from makerundev_server import create_app
+from makerundev_server.app import create_app
 
 
 def test_docs_are_disabled_and_openapi_is_available(tmp_path):
