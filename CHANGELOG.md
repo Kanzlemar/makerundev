@@ -27,6 +27,7 @@ A change to a metric definition is always listed, with how results shift for exi
 - Links to Settings and Activities on Training load, an activity's page and the page for an unknown address open at once instead of reloading the app.
 - The drop-downs in Settings are as tall as the fields beside them, and the link on the Garmin page lines up with the edge of the page.
 - Changing page in the activity list beside the preview starts at the top of the new page. It used to open partway down, and screen readers announced Previous as the current page.
+- Saving Settings shows the result beside Save, and a refused value moves you to its field. Both messages used to appear at the top of the form, out of view.
 
 ## [0.11.0] - 2026-12-26
 
